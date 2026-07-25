@@ -9,7 +9,7 @@ import (
 	"net/http"
 )
 
-func brasilCepHandler(cep string) (*entity.CEP, error) {
+func BrasilCepHandler(cep string) (*entity.CEP, error) {
 	url := fmt.Sprintf("https://brasilapi.com.br/api/cep/v1/%s", cep)
 	req, err := http.Get(url)
 	if err != nil {
@@ -28,7 +28,7 @@ func brasilCepHandler(cep string) (*entity.CEP, error) {
 		return nil, err
 	}
 
-	responseCep := entity.NewCEP(data.Cep, data.Street, data.Neighborhood, data.City, data.State)
+	responseCep := entity.NewCEP("Brasil CEP", data.Cep, data.Street, data.Neighborhood, data.City, data.State)
 
 	return responseCep, nil
 }

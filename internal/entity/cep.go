@@ -1,18 +1,21 @@
 package entity
 
-import "strings"
+import (
+	"strings"
+)
 
 type CEP struct {
+	API        string
 	Cep        string
 	Logradouro string
 	Bairro     string
 	Cidade     string
 	UF         string
-	API        string
 }
 
-func NewCEP(cep, logradouro, bairro, cidade, uf string) *CEP {
+func NewCEP(api, cep, logradouro, bairro, cidade, uf string) *CEP {
 	return &CEP{
+		API:        api,
 		Cep:        cepFormatador(cep),
 		Logradouro: logradouro,
 		Bairro:     bairro,
